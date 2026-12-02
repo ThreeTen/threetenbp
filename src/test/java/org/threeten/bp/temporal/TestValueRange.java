@@ -77,7 +77,7 @@ public class TestValueRange extends AbstractTest {
         return new Object[][] {
             {2, 1, 28, 31},   // minSmallest > minLargest
             {1, 1, 31, 28},   // maxSmallest > maxLargest
-            {1, 31, 40, 28},  // minLargest > maxLargest
+            {1, 31, 20, 28},  // minLargest > maxLargest
         };
     }
 
