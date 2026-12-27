@@ -334,9 +334,9 @@ final class SimpleDateTimeTextProvider extends DateTimeTextProvider {
         return text.substring(0, 1);
     }
 
-    // for China we need to select the last character
     private String narrowDayOfWeek(int dow, String text, Locale locale) {
-        if (locale.getLanguage().equals("zh") && locale.getCountry().equals("CN")) {
+        // Chinese weekday names share a common prefix
+        if (locale.getLanguage().equals("zh")) {
             switch (dow) {
                 case 1:
                     return "\u4e00";
