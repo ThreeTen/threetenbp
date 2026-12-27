@@ -190,19 +190,34 @@ public class TestDateTimeTextPrinting {
     }
 
     //-----------------------------------------------------------------------
-    @Test
-    public void test_chineseNarrowDayOfWeek() throws Exception {
-        builder.appendText(DAY_OF_WEEK, TextStyle.NARROW);
+    @DataProvider(name="chineseNarrowDayOfWeek")
+    Object[][] data_chineseNarrowDayOfWeek() {
+        Locale hongKong = new Locale("zh", "HK");
+        return new Object[][] {
+            {Locale.CHINA, TextStyle.NARROW},
+            {Locale.CHINESE, TextStyle.NARROW},
+            {Locale.TAIWAN, TextStyle.NARROW},
+            {hongKong, TextStyle.NARROW},
+            {Locale.CHINA, TextStyle.NARROW_STANDALONE},
+            {Locale.CHINESE, TextStyle.NARROW_STANDALONE},
+            {Locale.TAIWAN, TextStyle.NARROW_STANDALONE},
+            {hongKong, TextStyle.NARROW_STANDALONE},
+        };
+    }
+
+    @Test(dataProvider="chineseNarrowDayOfWeek")
+    public void test_chineseNarrowDayOfWeek(Locale locale, TextStyle style) throws Exception {
+        builder.appendText(DAY_OF_WEEK, style);
         LocalDateTime dt = LocalDateTime.of(2010, 2, 1, 0, 0);
-        DateTimeFormatter f = builder.toFormatter();
+        DateTimeFormatter f = builder.toFormatter(locale);
         assertEquals(f.withLocale(Locale.ENGLISH).format(dt), "M");
-        assertEquals(f.withLocale(Locale.CHINA).format(dt), "\u4e00");
-        assertEquals(f.withLocale(Locale.CHINA).format(dt.plusDays(1)), "\u4e8c"); // Tue
-        assertEquals(f.withLocale(Locale.CHINA).format(dt.plusDays(2)), "\u4e09"); // Wed
-        assertEquals(f.withLocale(Locale.CHINA).format(dt.plusDays(3)), "\u56db"); // Thu
-        assertEquals(f.withLocale(Locale.CHINA).format(dt.plusDays(4)), "\u4e94"); // Fri
-        assertEquals(f.withLocale(Locale.CHINA).format(dt.plusDays(5)), "\u516d"); // Sat
-        assertEquals(f.withLocale(Locale.CHINA).format(dt.plusDays(6)), "\u65e5"); // Sun
+        assertEquals(f.format(dt), "\u4e00");
+        assertEquals(f.format(dt.plusDays(1)), "\u4e8c"); // Tue
+        assertEquals(f.format(dt.plusDays(2)), "\u4e09"); // Wed
+        assertEquals(f.format(dt.plusDays(3)), "\u56db"); // Thu
+        assertEquals(f.format(dt.plusDays(4)), "\u4e94"); // Fri
+        assertEquals(f.format(dt.plusDays(5)), "\u516d"); // Sat
+        assertEquals(f.format(dt.plusDays(6)), "\u65e5"); // Sun
     }
 
     @Test
